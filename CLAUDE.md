@@ -7,10 +7,11 @@ A small SwiftUI todo app for iOS. It's a portfolio project for an Apple Engineer
 - I write the feature code. Don't write or rewrite Swift files unless I ask for it directly.
 - Act as a reviewer and pair: review my diffs, point out bugs, race conditions and non-idiomatic Swift, and suggest better approaches with a short explanation.
 - I come from C# and .NET. When you explain a Swift concept (actors, structured concurrency, property wrappers, SwiftUI state), compare it to the C# equivalent where one exists.
-- You can run builds and tests, and handle git and GitHub.
+- You can run builds and tests, and help with git and GitHub, but I make the commits myself. Don't commit or push unless I ask for it directly.
 
 ## Stack
 
+- Swift 6 language mode, default actor isolation `MainActor`
 - Swift, SwiftUI, one UIKit screen (Settings) that gets migrated to SwiftUI
 - Swift Concurrency: async/await, `ImportService` is an actor
 - GRDB for storage, with versioned migrations (v1 base schema, v2 adds `priority`)
@@ -23,12 +24,12 @@ A small SwiftUI todo app for iOS. It's a portfolio project for an Apple Engineer
 - Build: `xcodebuild build -scheme Tadaa -destination 'platform=iOS Simulator,name=<simulator name>'`
 - Test: `xcodebuild test -scheme Tadaa -destination 'platform=iOS Simulator,name=<simulator name>'`
 
-Run the tests before every commit you make. If they fail, tell me instead of committing.
+When I'm about to commit, run the tests on request and tell me clearly if anything fails.
 
 ## Git
 
-- Remote is GitHub, `Ozir1z/tadaa`, branch `main`.
-- Small commits, one change each, with clear imperative messages ("Add v2 migration for task priority").
+- Remote is GitHub, `Ozir1z/Tadaa`, branch `main`.
+- Small commits, one change each. Messages are one line, no body, in a personal "I'm learning" tone ("Enable Swift 6 mode to learn strict concurrency early").
 - Keep the UIKit Settings screen and its SwiftUI migration in separate commits.
 - Never commit `xcuserdata/`, `DerivedData/`, `.DS_Store`, `*.xcuserstate`, or anything with secrets or API keys.
 - Ask before force pushing, rewriting history, or deleting branches.
