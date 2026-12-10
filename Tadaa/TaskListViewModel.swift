@@ -64,6 +64,15 @@ final class TaskListViewModel {
         }
     }
     
+    func delete(_ task: TaskItem) async {
+        do {
+            try await repository.delete(task)
+        } catch {
+            errorMessage = "Couldn't delete the task."
+        }
+        
+    }
+    
     private func cleaned(_ text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
