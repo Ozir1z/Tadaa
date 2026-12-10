@@ -24,6 +24,14 @@ nonisolated struct TaskItem: Codable, Identifiable, Hashable, FetchableRecord, P
         static let isCompleted = Column(CodingKeys.isCompleted)
         static let createdAt = Column(CodingKeys.createdAt)
     }
+
+    static func databaseDateDecodingStrategy(for column: String) -> DatabaseDateDecodingStrategy {
+        .timeIntervalSinceReferenceDate
+    }
+    
+    static func databaseDateEncodingStrategy(for column: String) -> DatabaseDateEncodingStrategy {
+        .timeIntervalSinceReferenceDate
+    }
 }
 
 extension TaskItem {
