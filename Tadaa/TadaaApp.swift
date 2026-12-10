@@ -4,8 +4,6 @@
 
 import SwiftUI
 
-// TODO 1: Replace the struct below with this version:
-//
  @main
  struct TadaaApp: App {
      @State private var viewModel: TaskListViewModel
