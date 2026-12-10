@@ -2,10 +2,7 @@
 
 A small todo app for iOS, built with SwiftUI, Swift 6 strict concurrency and SQLite.
 
-<!-- Add a screenshot: run the app, add a few tasks, press ⌘S in the Simulator,
-     save it as docs/screenshot.png and uncomment the line below.
-<img src="docs/screenshot.png" width="300" alt="Tadaa task list">
--->
+<img src="docs/screenshot.png" width="300" alt="Tadaa task list with open and completed tasks">
 
 ## Features
 
