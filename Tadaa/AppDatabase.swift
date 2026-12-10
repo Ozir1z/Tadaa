@@ -24,7 +24,7 @@ nonisolated struct AppDatabase {
                 t.column("title", .text).notNull()
                 t.column("notes", .text)
                 t.column("isCompleted", .boolean).notNull().defaults(to: false)
-                t.column("createdAt", .datetime).notNull()
+                t.column("createdAt", .real).notNull()
             }
             
         }
