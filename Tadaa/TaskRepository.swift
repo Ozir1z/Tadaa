@@ -1,11 +1,7 @@
 //
 //  TaskRepository.swift
 //  Tadaa
-//
-//  STEP 1 of 8. The interface view models talk to, instead of the database.
-//
 
-// TODO 1:
 import Foundation
 
  nonisolated protocol TaskRepository: Sendable {
