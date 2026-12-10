@@ -1,10 +1,11 @@
 //
 //  AppDatabase.swift
 //  Tadaa
-//
 
 
+import Foundation
 import GRDB
+
 
 nonisolated struct AppDatabase {
     let writer: any DatabaseWriter
@@ -29,5 +30,19 @@ nonisolated struct AppDatabase {
         }
         return migrator
     }
-    
+
 }
+
+ nonisolated extension AppDatabase {
+     static func makeShared() throws -> AppDatabase {
+         let folder = URL.applicationSupportDirectory
+         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+         let fileURL = folder.appending(path: "tadaa.sqlite")
+         let pool = try DatabasePool(path: fileURL.path(percentEncoded: false))
+         return try AppDatabase(pool)
+     }
+
+     static func makeInMemory() throws -> AppDatabase {
+         try AppDatabase(DatabaseQueue())
+     }
+ }
